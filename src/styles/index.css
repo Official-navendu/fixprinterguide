@@ -1,0 +1,161 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Manrope', sans-serif;
+  --font-display: 'Manrope', sans-serif;
+  --color-primary: #183630;
+  --color-primary-hover: #183630;
+  --color-primary-dark: #183630;
+  --color-secondary: #E3DAC9;
+  --color-secondary-hover: #E3DAC9;
+  --color-accent: #E5C690;
+  --color-light-accent: #E5C690;
+  --color-green-accent: #E5C690;
+  --color-green-secondary: #183630;
+}
+
+:root {
+  --brand-primary: #183630;
+  --brand-secondary: #E3DAC9;
+  --brand-accent: #E5C690;
+  accent-color: #183630;
+  color-scheme: light;
+}
+
+*,
+*::before,
+*::after {
+  font-family: 'Manrope', sans-serif;
+}
+
+@layer base {
+  html {
+    overflow-x: hidden;
+    overflow-y: auto;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+    min-height: 100%;
+  }
+
+  body {
+    overflow-x: hidden;
+    overflow-y: visible;
+    min-height: 100vh;
+    background-color: #FFFFFF;
+    color: #262626;
+  }
+
+  #root {
+    min-height: 100vh;
+    overflow: visible;
+  }
+
+  html,
+  body,
+  #root,
+  button,
+  input,
+  select,
+  textarea,
+  h1, h2, h3, h4, h5, h6,
+  p, span, a, div, li, label, strong, b {
+    font-family: 'Manrope', sans-serif !important;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #E3DAC9;
+}
+::-webkit-scrollbar-thumb {
+  background: #183630;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #E5C690;
+}
+
+/* Custom animations & Swiper overrides */
+.swiper-pagination-bullet {
+  background: #E3DAC9 !important;
+  opacity: 0.85 !important;
+  transition: all 0.3s ease !important;
+}
+
+.swiper-pagination-bullet-active {
+  background: #183630 !important;
+  opacity: 1 !important;
+  width: 24px !important;
+  border-radius: 6px !important;
+}
+
+.swiper-button-disabled {
+  opacity: 0.35 !important;
+  cursor: not-allowed !important;
+}
+
+/* Scoped accessible FAQ accordion transitions */
+.home-faq-accordion summary {
+  list-style: none;
+}
+.home-faq-accordion summary::-webkit-details-marker {
+  display: none;
+}
+.home-faq-accordion details::details-content {
+  interpolate-size: allow-keywords;
+  overflow: clip;
+  contain: layout;
+}
+.home-faq-accordion details:not([open])::details-content {
+  block-size: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .home-faq-accordion details::details-content {
+    transition: block-size, content-visibility, display;
+    transition-duration: 0.28s;
+    transition-timing-function: ease-in-out;
+    transition-behavior: allow-discrete;
+  }
+}
+
+/* Seamless CSS Marquee */
+@keyframes fpg-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.fpg-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: fpg-marquee 28s linear infinite;
+  will-change: transform;
+}
+
+.fpg-announcement-track {
+  display: flex;
+  width: max-content;
+  animation: fpg-marquee 45s linear infinite;
+  will-change: transform;
+}
+
+.fpg-marquee-wrapper:hover .fpg-marquee-track,
+.fpg-announcement-wrapper:hover .fpg-announcement-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fpg-marquee-track,
+  .fpg-announcement-track {
+    animation: none !important;
+  }
+}
